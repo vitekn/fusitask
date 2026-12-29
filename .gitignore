@@ -1,0 +1,8 @@
+__pycache__/
+.mypy_cache/
+*.egg-info/
+.venv/
+/build/
+/dist/
+/product/git-store/build/
+/product/git-store/dist/

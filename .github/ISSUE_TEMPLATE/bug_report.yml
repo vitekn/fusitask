@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work as the guides describe.
+body:
+  - type: markdown
+    attributes:
+      value: Remove private content from the output and the card before you paste them. Issues are public.
+  - type: input
+    id: version
+    attributes:
+      label: Fusitask version
+      description: The release tag, or `__version__` in `git-store/fusitask/src/fusitask/__init__.py`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: python-git
+    attributes:
+      label: Python and Git versions
+      description: What `python3 --version` and `git --version` print.
+      placeholder: Python 3.12.3, git version 2.43.0
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The command you ran, such as `git commit`.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: All of it. If it shows no error, add what you expected instead.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: card
+    attributes:
+      label: Card
+      description: A small card that shows the problem. Leave this empty when the problem needs no card.
+      render: markdown

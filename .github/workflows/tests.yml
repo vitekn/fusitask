@@ -1,0 +1,83 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.15"]
+        include:
+          - {os: windows-latest, python: "3.15"}
+          - {os: macos-latest, python: "3.15"}
+    steps:
+      # task-tracking/ holds symbolic links, which Git for Windows otherwise writes as text files.
+      - name: Turn on symbolic links
+        if: runner.os == 'Windows'
+        run: git config --global core.symlinks true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package and mypy
+        run: python -m pip install -e ./product/git-store mypy
+      - name: Run the unit tests
+        run: python -m unittest discover -s tests -v
+      # These run even when an earlier step fails: a broken card also fails the unit tests.
+      - name: Check the types
+        if: ${{ !cancelled() }}
+        run: python -m mypy --config-file product/git-store/pyproject.toml
+      - name: Check the tracker
+        if: ${{ !cancelled() }}
+        run: python product/git-store/fusitask/src/check_task_tracking.py
+
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build -f e2e/Dockerfile --build-arg PYTHON=${{ matrix.python }} -t fusitask-e2e .
+      - name: Run the end-to-end suite
+        run: docker run --rm -v "$RUNNER_TEMP/e2e-reports:/reports" fusitask-e2e
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-reports-${{ matrix.python }}
+          path: ${{ runner.temp }}/e2e-reports
+
+  # GitHub's Windows and macOS runners cannot run the image.
+  e2e-without-docker:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - name: Run the end-to-end suite
+        env:
+          FUSITASK_E2E_REPORTS: ${{ runner.temp }}/e2e-reports
+        run: python -m unittest discover -s e2e -v
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-reports-${{ matrix.os }}
+          path: ${{ runner.temp }}/e2e-reports
