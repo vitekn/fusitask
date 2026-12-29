@@ -6,7 +6,7 @@
 | --- | --- |
 | FIELD_ID | TASK-TTRACK-0091 |
 | FIELD_ASSIGNEE | |
-| FIELD_STATUS | TODO |
+| FIELD_STATUS | DONE |
 
 ## Description
 
@@ -14,7 +14,7 @@ To try the product, a user now clones it, ships a tracker, and creates a reposit
 
 ### Implementation
 
-1. Ship a tracker with `product/ship_product.py` and push it to a new repository, `vitekn/fusitask-tracker`, marked as a template. Use branch `master`, the starter's `defaultBranch`.
+1. Ship a tracker with `product/ship_product.py` and push it to a new repository, `vitekn/fusitask-tracker`, marked as a template. Use branch `main`, the starter's `defaultBranch`.
 2. In `README.md`, make the template the first way to start: use the template, clone, run `install-hooks.py`, and create a project. Keep the way with `ship_product.py` below it, for other Git hosts.
 3. Add a step to the release instructions: ship the new version into the template repository, commit it with the version number, and tag it.
 ### Tests

@@ -139,12 +139,12 @@ When it stops, fix the files it names and run `git publish` again. It continues 
 
 When it stopped at an unpublished commit, `git rebase --abort` takes you back to where you started, except that renumbered cards keep their new numbers and edits it already committed stay committed. `git publish` does not continue a merge or rebase that you started yourself: finish it with Git first.
 
-Without `git publish`, use native Git. The examples use `master` as the shared branch.
+Without `git publish`, use native Git. The examples use `main` as the shared branch.
 
 ```sh
 git fetch origin
-git rebase origin/master
-git push origin HEAD:master
+git rebase origin/main
+git push origin HEAD:main
 ```
 
 Resolve conflicts in tracker cards like any text conflict, keeping both sides' rows where both are meant. Git does not run the commit hook for commits replayed by a rebase, and others may commit without the hooks, so after a pull or rebase run `python3 git-store/fusitask.py --check` from the Git root. It checks every card and exits with status 1 on a problem, so a CI job can run it too. If the push is rejected because the shared branch moved, fetch, rebase, and push again.

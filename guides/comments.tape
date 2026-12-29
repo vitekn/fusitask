@@ -41,7 +41,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /applied TASK-SHOP-0001[\s\S]*HEAD -> master/
+Wait+Screen /applied TASK-SHOP-0001[\s\S]*HEAD -> main/
 Sleep 2s
 Type "clear"
 Enter
@@ -81,7 +81,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /applied TASK-SHOP-0001[\s\S]*HEAD -> master/
+Wait+Screen /applied TASK-SHOP-0001[\s\S]*HEAD -> main/
 Sleep 2s
 Type "clear"
 Enter

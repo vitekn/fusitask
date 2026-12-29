@@ -43,23 +43,24 @@ This table follows each project's documentation in December 2026.
 
 You need Python 3.10 or newer, and Git with [your name and email set](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). On Windows, use `py -3` instead of `python3` and run the commands in Git Bash.
 
-1. Get Fusitask and create a tracker repository next to it.
+1. Create your tracker repository. On GitHub, open the [fusitask-tracker](https://github.com/vitekn/fusitask-tracker) template, choose **Use this template**, then **Create a new repository**, and name it `my-tracker`. Clone it and install the commit hooks:
 
    ```sh
-   git clone --branch v0.1.0 https://github.com/vitekn/fusitask.git
-   python3 fusitask/product/ship_product.py my-tracker
+   git clone https://github.com/<your-account>/my-tracker.git
    cd my-tracker
-   git init -b master
-   python3 git-store/install-hooks.py --tracking-root tracking
-   git add -A
-   git commit -m "Initialize tracker"
+   python3 git-store/install-hooks.py --tracking-root tracking --publish
    ```
 
-2. Create a project. It comes with an empty backlog sprint, `SPRINT-SHOP-0001`.
+   For another Git host, or to try Fusitask without an account, [create the tracker without the template](#create-the-tracker-without-the-template) and continue with step 2.
+
+2. Create a project and publish it. It comes with an empty backlog sprint, `SPRINT-SHOP-0001`.
 
    ```sh
    python3 git-store/create-project.py SHOP
+   git publish
    ```
+
+   `git publish` commits every change and pushes it to `origin`. Without that remote, it only commits.
 
 3. Save your first task as `tracking/all_tasks/address.md`. Any filename works, and `0000` asks for the next free number.
 
@@ -110,13 +111,32 @@ It also added the other side to the task, under `### Backlog`:
  ## Comments
 ```
 
-To put the tasks next to your code, publish the tracker and mount it in your code repository as a submodule:
+### Create the tracker without the template
+
+Get Fusitask and create a tracker repository next to it:
 
 ```sh
-# In my-tracker: publish it to an empty repository on your Git server.
+git clone --branch v0.1.0 https://github.com/vitekn/fusitask.git
+python3 fusitask/product/ship_product.py my-tracker
+cd my-tracker
+git init -b main
+python3 git-store/install-hooks.py --tracking-root tracking --publish
+git add -A
+git commit -m "Initialize tracker"
+```
+
+To share it, create an empty repository on your Git server and push the tracker there:
+
+```sh
 git remote add origin <tracker-url>
-git push -u origin master
-# In your code repository: mount it as a submodule.
+git push -u origin main
+```
+
+### Put the tasks next to your code
+
+Run `git publish` in `my-tracker` to push your commits. Then, in your code repository, mount the tracker as a submodule:
+
+```sh
 git submodule add <tracker-url> task-tracking
 git commit -m "Add task tracker"
 cd task-tracking

@@ -462,12 +462,12 @@ class CombinedChangeTests(E2ETestCase):
 
     def expect_stopped(self, purpose, advice):
         """Run `git publish` for `purpose` and expect it to fail with `advice`, without a new commit or a push."""
-        before = self.tracker.git("Show origin's master", "ls-remote", "origin", "refs/heads/master").stdout
+        before = self.tracker.git("Show origin's main", "ls-remote", "origin", "refs/heads/main").stdout
         publish = self.tracker.publish(purpose)
         self.expect(publish, publish.returncode == 1 and advice in publish.stderr, f"the publish advises {advice}")
-        log = self.tracker.git("List the generated commits", "log", "origin/master..", "--format=%s").stdout
+        log = self.tracker.git("List the generated commits", "log", "origin/main..", "--format=%s").stdout
         self.expect(publish, "update from" not in log, "the publish commits nothing")
-        after = self.tracker.git("Show origin's master", "ls-remote", "origin", "refs/heads/master").stdout
+        after = self.tracker.git("Show origin's main", "ls-remote", "origin", "refs/heads/main").stdout
         self.expect(publish, after == before, "the publish pushes nothing")
 
     def expect_renumbered(self, step, old, new):

@@ -12,13 +12,13 @@ The hooks need Git and Python 3.10 or newer. On Windows, use `py -3` instead of 
 From this folder, create the repository, install the commit hooks, and commit the first version.
 
 ```sh
-git init -b master
+git init -b main
 python3 git-store/install-hooks.py --tracking-root tracking --publish
 git add -A
 git commit -m "Initialize tracker"
 ```
 
-The shared branch is `master`. To use another branch, pass its name to `git init -b` and set `defaultBranch` in `tracking/CONFIG/repository.md` before committing. Publish the repository on your Git server, such as `git remote add origin <url>` and `git push -u origin master`.
+The shared branch is `main`. To use another branch, pass its name to `git init -b` and set `defaultBranch` in `tracking/CONFIG/repository.md` before committing. Publish the repository on your Git server, such as `git remote add origin <url>` and `git push -u origin main`. If you create a bare repository there yourself, use `git init --bare -b main`, so that clones check out the shared branch.
 
 Git does not copy hook settings with a clone. After cloning, run the same install command from the clone's root. Running it again is safe.
 
@@ -40,7 +40,7 @@ cd task-tracking
 python3 git-store/install-hooks.py --tracking-root tracking --publish
 ```
 
-Git checks out the submodule at a fixed commit. Before editing, run `git switch master` and `git pull` inside `task-tracking/`. Commit and push tracking changes there. To record the newer tracker in the host, commit the `task-tracking` revision in the host separately.
+Git checks out the submodule at a fixed commit. Before editing, run `git switch main` and `git pull` inside `task-tracking/`. Commit and push tracking changes there. To record the newer tracker in the host, commit the `task-tracking` revision in the host separately.
 
 ## Use the AI skill
 

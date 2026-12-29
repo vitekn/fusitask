@@ -2,6 +2,16 @@
 
 Each version lists the changes that users of the tracker would notice, and says when an upgrade migrates the cards. The first commit after such an upgrade rewrites the cards and must contain no other tracker edits. See [Upgrade the tools](product/tracker-repo/README.md#upgrade-the-tools).
 
+## Unreleased
+
+### Added
+
+- A [template repository](https://github.com/vitekn/fusitask-tracker) on GitHub. Choose "Use this template" to create your own tracker, then clone it and install the hooks.
+
+### Changed
+
+- New trackers use the branch `main` instead of `master`, in `defaultBranch` and in the guides. Existing trackers keep their branch.
+
 ## 0.1.0 (2026-12-29)
 
 The first release.

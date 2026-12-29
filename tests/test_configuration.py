@@ -52,7 +52,7 @@ class ConfigurationTests(unittest.TestCase):
         for root in (self.root, _REPO / "task-tracking"):
             with self.subTest(root=root):
                 configuration = load_configuration(root)
-                self.assertEqual(configuration.settings.default_branch, "master")
+                self.assertEqual(configuration.settings.default_branch, "main")
                 self.assertEqual(configuration.settings.format_version, 1)
                 self.assertEqual(set(configuration.schemas), {"task", "epic", "project"})
                 status = configuration.task_workflow

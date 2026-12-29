@@ -21,7 +21,7 @@ A step lists only the renamed statuses. A status that is neither in the new `val
 ```json
 {
   "formatVersion": 1,
-  "defaultBranch": "master",
+  "defaultBranch": "main",
   "taskWorkflow": {
     "values": ["TODO", "IN_PROGRESS", "DONE"],
     "default": "TODO"

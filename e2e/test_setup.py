@@ -56,7 +56,7 @@ class SetupTests(E2ETestCase):
             Path(home, "git").mkdir()
             Path(home, "git", "config").write_text(
                 f"[user]\n\tname = Host User\n\temail = host@example.com\n[commit]\n\tgpgsign = true\n"
-                f"\ttemplate = {template.as_posix()}\n[init]\n\tdefaultBranch = main\n", encoding="utf-8")
+                f"\ttemplate = {template.as_posix()}\n[init]\n\tdefaultBranch = master\n", encoding="utf-8")
             # Git reads $XDG_CONFIG_HOME/git/config without a global file. HOME stays, since Python finds
             # user-installed packages through it.
             host = {"XDG_CONFIG_HOME": home, "GIT_CONFIG_GLOBAL": str(Path(home, "git", "config"))}

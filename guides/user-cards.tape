@@ -45,7 +45,7 @@ Sleep 1s
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /ANA_SILVA[\s\S]*HEAD -> master/
+Wait+Screen /ANA_SILVA[\s\S]*HEAD -> main/
 Sleep 3s
 Type "clear"
 Enter
@@ -92,7 +92,7 @@ Sleep 1s
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /updated ANA_SILVA[\s\S]*HEAD -> master/
+Wait+Screen /updated ANA_SILVA[\s\S]*HEAD -> main/
 Sleep 4s
 Type "clear"
 Enter

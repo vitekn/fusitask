@@ -34,7 +34,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /updated EPIC-SHOP-0002[\s\S]*HEAD -> master/
+Wait+Screen /updated EPIC-SHOP-0002[\s\S]*HEAD -> main/
 Sleep 3s
 Type "clear"
 Enter
@@ -69,7 +69,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /updated EPIC-SHOP-0003[\s\S]*HEAD -> master/
+Wait+Screen /updated EPIC-SHOP-0003[\s\S]*HEAD -> main/
 Sleep 3s
 Type "clear"
 Enter
@@ -107,7 +107,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /updated TASK-SHOP-0002[\s\S]*HEAD -> master/
+Wait+Screen /updated TASK-SHOP-0002[\s\S]*HEAD -> main/
 Sleep 3s
 Type "clear"
 Enter

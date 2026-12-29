@@ -293,14 +293,14 @@ Phase 2 adds the document composition for `CONFIG/repository.md` to the new mode
 
 Configuration remains Markdown. Each configuration file has prose plus exactly one designated JSON code block under its reserved heading: `## Settings` in `repository.md`, `## Schema` in each `*-fields.md`, and `## Grants` in `permissions.md`. Reject duplicate/missing blocks, malformed JSON, unknown contract keys, and unsupported versions. JSON avoids introducing another configuration language; prose outside the block remains editable.
 
-Repository settings contain `formatVersion: 1`, `defaultBranch`, such as `"master"`, `taskWorkflow`, `configVersion`, and `migrations`. All five are required. Custom field schemas contain `version: 1` and a `fields` object keyed by field name. Supported types are `string`, `integer`, `boolean`, `date`, `datetime`, and `enum`. A custom field declares `type`, `required`, optional creation `default`, and enum `values` with optional directed `transitions`.
+Repository settings contain `formatVersion: 1`, `defaultBranch`, such as `"main"`, `taskWorkflow`, `configVersion`, and `migrations`. All five are required. Custom field schemas contain `version: 1` and a `fields` object keyed by field name. Supported types are `string`, `integer`, `boolean`, `date`, `datetime`, and `enum`. A custom field declares `type`, `required`, optional creation `default`, and enum `values` with optional directed `transitions`.
 
 The model always requires `FIELD_STATUS` as a task enum. The required `taskWorkflow` in `CONFIG/repository.md` sets its ordered values, optional creation default, and optional directed transitions. The code has no built-in workflow.
 
 ```json
 {
   "formatVersion": 1,
-  "defaultBranch": "master",
+  "defaultBranch": "main",
   "taskWorkflow": {
     "values": ["TODO", "IN_PROGRESS", "DONE"],
     "default": "TODO",
@@ -561,13 +561,13 @@ Obtain the revision and path from the archive catalog for an archived entity, or
 
 ## 9. Native Git and client hooks
 
-The installer sets `core.hooksPath` and `fusitask.trackingRoot` in the owning repository's local Git config. Each hook resolves the tracking root from this setting. Use native Git commands for day-to-day work. The examples use `master` as the configured shared branch.
+The installer sets `core.hooksPath` and `fusitask.trackingRoot` in the owning repository's local Git config. Each hook resolves the tracking root from this setting. Use native Git commands for day-to-day work. The examples use `main` as the configured shared branch.
 
 ```text
 git commit
 git fetch origin
-git rebase origin/master
-git push origin HEAD:master
+git rebase origin/main
+git push origin HEAD:main
 ```
 
 Resolve text conflicts with Git/editor tooling and semantic diagnostics. Keep a clean tracking working tree for integration. Commits admitted to the shared branch form a linear history; local merge commits must be flattened before publication.
@@ -616,7 +616,7 @@ Archive catalog entries reference earlier commits, so their stored references ca
 2. Traverse the unpublished rewritten commit sequence oldest first. Map each old source revision through Git's rewrite map and any already repaired predecessor. Rewrite only the archive catalog revision fields and affected recorded paths whose provenance is established.
 3. Build corrected trees/commits using a temporary Git index and native object plumbing, preserving author/message and recording appropriate committer metadata. Once a commit changes, recreate its unpublished descendants with the corrected parent IDs. Preserve accepted shared ancestors unchanged.
 4. Validate the complete replacement sequence. Update the local branch using an expected-old-value ref update, then synchronize the affected index/working-tree metadata only while their expected state still matches. Keep both original and rewritten recovery refs until the operation succeeds. A filesystem failure is recoverable and must block push; ref/index/worktree replacement is not one atomic transaction.
-5. If a referenced commit disappeared, correspondence is ambiguous, or the checkout became dirty, do not select a nearby commit by guesswork. Retain the recovery inputs and explain the commits/paths requiring repair. Users may restore the saved tip and rerun native `git rebase --reapply-cherry-picks --empty=keep origin/master` to preserve the source commits referenced by archive catalogs, then resolve normally.
+5. If a referenced commit disappeared, correspondence is ambiguous, or the checkout became dirty, do not select a nearby commit by guesswork. Retain the recovery inputs and explain the commits/paths requiring repair. Users may restore the saved tip and rerun native `git rebase --reapply-cherry-picks --empty=keep origin/main` to preserve the source commits referenced by archive catalogs, then resolve normally.
 
 Prevent recursive repair when the repair itself creates commits. `post-rewrite` is a repair/diagnostic hook, not a way to roll back the Git command's exit status. `pre-push` therefore repeats the semantic checks. If a late repair changes a tip already selected by `git push`, abort that push and require a normal retry with the repaired tip. Never force-push the shared branch.
 
@@ -628,7 +628,7 @@ The authentication adapter provides a stable `repositoryId` and `actorId`. For t
 
 `validatePublication({repositoryId, trackingRoot, actorId, oldOid, newOid, objectReader})` returns diagnostics and admits no state by itself. The receive adapter:
 
-1. Applies the tracking validator to the operator's protected ref, initially `refs/heads/master`. Reject deletion and non-fast-forward replacement of that ref. Dedicated and submodule remotes reject unconfigured publication refs. In an embedded setup, other refs follow the host's rules. Only the protected ref advances accepted tracking history.
+1. Applies the tracking validator to the operator's protected ref, initially `refs/heads/main`. Reject deletion and non-fast-forward replacement of that ref. Dedicated and submodule remotes reject unconfigured publication refs. In an embedded setup, other refs follow the host's rules. Only the protected ref advances accepted tracking history.
 2. Enumerates newly admitted commits in order and requires one parent per non-bootstrap commit. Reads quarantined incoming objects through native Git's provided environment.
 3. Validates each parent/candidate transition: schemas, IDs, normalized relationships, archive entries, sprint closure transitions, comments, and logical permissions. Verify archive references against reachable ancestors and sprint closure against the parent tree. Read configuration at the corresponding revision.
 4. Checks comment additions against the pusher's account, and edits/deletions against both that account and the immutable existing author. Other authors' unchanged existing comments remain valid. Forwarding an unpublished colleague's comment operation is rejected.
@@ -679,7 +679,7 @@ The milestones, their prerequisites, and their status are in the [roadmap](roadm
 | Git has packed historical objects | Browser reads the same task content as native `git show <revision>:<path>`. |
 | Comment body changed by another pusher | Reject regardless of claimed Git/Markdown author or ordinary task-edit permission. |
 | User grants themselves permission then uses it in the same push | Reject; no shared ref update. |
-| Concurrent publication advances master | Stale push fails; normal fetch/rebase/push remains usable without a required wrapper. |
+| Concurrent publication advances main | Stale push fails; normal fetch/rebase/push remains usable without a required wrapper. |
 | Hook bypassed locally | Server still rejects the invalid candidate. |
 
 Where practical, exercise the same feature with two kinds of data:

@@ -183,7 +183,7 @@ Each of the five `CONFIG/` documents has one designated top-level `json` fenced 
 
 | File | Heading | Starter JSON payload |
 | --- | --- | --- |
-| `repository.md` | `## Settings` | `{"formatVersion": 1, "defaultBranch": "master", "taskWorkflow": {"values": ["TODO", "IN_PROGRESS", "DONE"], "default": "TODO"}, "configVersion": 1, "migrations": []}` |
+| `repository.md` | `## Settings` | `{"formatVersion": 1, "defaultBranch": "main", "taskWorkflow": {"values": ["TODO", "IN_PROGRESS", "DONE"], "default": "TODO"}, "configVersion": 1, "migrations": []}` |
 | `task-fields.md`, `epic-fields.md`, and `project-fields.md` | `## Schema` | `{"version": 1, "fields": {}}` |
 | `permissions.md` | `## Grants` | `{"version": 1, "grants": []}` |
 
@@ -197,7 +197,7 @@ Write a configuration file like this:
 ```json
 {
   "formatVersion": 1,
-  "defaultBranch": "master",
+  "defaultBranch": "main",
   "taskWorkflow": {
     "values": ["TODO", "IN_PROGRESS", "DONE"],
     "default": "TODO"

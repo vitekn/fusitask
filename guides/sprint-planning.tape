@@ -65,7 +65,7 @@ Sleep 1s
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /placed pilot.md as SPRINT-SHOP-0002.md[\s\S]*HEAD -> master/
+Wait+Screen /placed pilot.md as SPRINT-SHOP-0002.md[\s\S]*HEAD -> main/
 Sleep 3s
 Type "clear"
 Enter
@@ -117,7 +117,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /applied SPRINT-SHOP-0002[\s\S]*HEAD -> master/
+Wait+Screen /applied SPRINT-SHOP-0002[\s\S]*HEAD -> main/
 Sleep 2s
 Type "clear"
 Enter
@@ -159,7 +159,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /updated SPRINT-SHOP-0002[\s\S]*HEAD -> master/
+Wait+Screen /updated SPRINT-SHOP-0002[\s\S]*HEAD -> main/
 Sleep 2s
 Type "cat tracking/projects/SHOP/sprints/active.md"
 Sleep 400ms
@@ -191,7 +191,7 @@ Sleep 600ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /updated SPRINT-SHOP-0002[\s\S]*HEAD -> master/
+Wait+Screen /updated SPRINT-SHOP-0002[\s\S]*HEAD -> main/
 Sleep 2s
 Type "# The sprint moved the task by itself"
 Enter

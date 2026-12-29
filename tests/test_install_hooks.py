@@ -50,7 +50,7 @@ class InstallHooksTests(unittest.TestCase):
         """Create a Git repository, with a copy of the starter at the tracker path when one is given."""
         repo = self.base / name
         repo.mkdir()
-        git(repo, "init", "-q", "-b", "master")
+        git(repo, "init", "-q", "-b", "main")
         if tracker is not None:
             copytree(STARTER, repo / tracker, dirs_exist_ok=True)
         return repo
@@ -61,7 +61,7 @@ class InstallHooksTests(unittest.TestCase):
         result = run(self.base, SHIP_PRODUCT, name)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(f"Continue with {repo.resolve() / 'README.md'}", result.stdout)
-        git(repo, "init", "-q", "-b", "master")
+        git(repo, "init", "-q", "-b", "main")
         result = run(repo, "git-store/install-hooks.py", "--tracking-root", "tracking", "--publish")
         self.assertEqual(result.returncode, 0, result.stderr)
         git(repo, "add", "-A")
@@ -129,7 +129,7 @@ class InstallHooksTests(unittest.TestCase):
         result = git(repo, "publish", check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotEqual(git(repo, "rev-parse", "HEAD").stdout, head)
-        self.assertEqual(git(self.base / "origin.git", "rev-parse", "master").stdout,
+        self.assertEqual(git(self.base / "origin.git", "rev-parse", "main").stdout,
                          git(repo, "rev-parse", "HEAD").stdout)
 
     def test_git_publish_pushes_earlier_commits_and_accepts_nothing_to_commit_or_push(self):
@@ -144,14 +144,14 @@ class InstallHooksTests(unittest.TestCase):
             result = git(repo, "publish", check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(git(repo, "rev-parse", "HEAD").stdout, head)
-            self.assertEqual(git(self.base / "origin.git", "rev-parse", "master").stdout, head)
+            self.assertEqual(git(self.base / "origin.git", "rev-parse", "main").stdout, head)
 
     def test_git_publish_works_from_a_subdirectory_and_a_linked_worktree(self):
         repo, _ = self.shipped("tracker")
         git(self.base, "init", "-q", "--bare", "origin.git")
         git(repo, "remote", "add", "origin", str(self.base / "origin.git"))
         git(repo, "worktree", "add", "-q", "-b", "side", str(self.base / "side"))
-        for checkout, branch in ((repo, "master"), (self.base / "side", "side")):
+        for checkout, branch in ((repo, "main"), (self.base / "side", "side")):
             (checkout / "notes.md").write_text(f"{branch}\n", encoding="utf-8")
             result = git(checkout / "tracking/docs", "publish", check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -174,7 +174,7 @@ class InstallHooksTests(unittest.TestCase):
     def test_a_commit_updates_the_git_publish_of_an_older_installer(self):
         repo, _ = self.shipped("tracker")
         installed = config(repo, "alias.publish")
-        git(self.base, "init", "-q", "--bare", "-b", "master", "origin.git")
+        git(self.base, "init", "-q", "--bare", "-b", "main", "origin.git")
         git(repo, "remote", "add", "origin", str(self.base / "origin.git"))
         git(repo, "publish")
         git(self.base, "clone", "-q", "origin.git", "other")
@@ -193,7 +193,7 @@ class InstallHooksTests(unittest.TestCase):
         result = git(repo, "publish", check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn("updated git publish", result.stderr)
-        published = git(self.base / "origin.git", "ls-tree", "--name-only", "master", "ours.md", "theirs.md").stdout
+        published = git(self.base / "origin.git", "ls-tree", "--name-only", "main", "ours.md", "theirs.md").stdout
         self.assertEqual(published, "ours.md\ntheirs.md\n")
 
     def test_a_commit_leaves_another_git_publish_and_continues_when_the_config_is_locked(self):
@@ -220,8 +220,8 @@ class InstallHooksTests(unittest.TestCase):
     def test_git_publish_refuses_unmerged_files_and_a_stopped_rebase(self):
         repo, _ = self.shipped("tracker")
         notes = repo / "notes.md"
-        for branch, start in (("master", "master"), ("side", "master~1")):
-            if branch == "master":
+        for branch, start in (("main", "main"), ("side", "main~1")):
+            if branch == "main":
                 (repo / "base.md").write_text("base\n", encoding="utf-8")
                 git(repo, "add", "-A")
                 git(repo, "commit", "-qm", "Base")
@@ -233,8 +233,8 @@ class InstallHooksTests(unittest.TestCase):
         git(self.base, "init", "-q", "--bare", "origin.git")
         git(repo, "remote", "add", "origin", str(self.base / "origin.git"))
 
-        for command, message in ((("merge", "master"), "git add them. Then run git publish again:\nnotes.md\n"),
-                                 (("rebase", "master"), "run git rebase --continue")):
+        for command, message in ((("merge", "main"), "git add them. Then run git publish again:\nnotes.md\n"),
+                                 (("rebase", "main"), "run git rebase --continue")):
             with self.subTest(command=command[0]):
                 self.assertNotEqual(git(repo, *command, check=False).returncode, 0)
                 (repo / "new.md").write_text("new\n", encoding="utf-8")
@@ -249,7 +249,7 @@ class InstallHooksTests(unittest.TestCase):
                 git(repo, command[0], "--abort")
 
         # Once the user has added the resolved file, the publish finishes the merge.
-        git(repo, "merge", "master", check=False)
+        git(repo, "merge", "main", check=False)
         notes.write_text("both\n", encoding="utf-8")
         git(repo, "add", "notes.md")
         result = git(repo, "publish", check=False)
@@ -280,7 +280,7 @@ class InstallHooksTests(unittest.TestCase):
             (repo / name).write_text("base\n", encoding="utf-8")
         git(repo, "add", "-A")
         git(repo, "commit", "-qm", "Base")
-        git(self.base, "init", "-q", "--bare", "-b", "master", "origin.git")
+        git(self.base, "init", "-q", "--bare", "-b", "main", "origin.git")
         git(repo, "remote", "add", "origin", str(self.base / "origin.git"))
         git(repo, "publish")
         git(self.base, "clone", "-q", "origin.git", "other")
@@ -300,8 +300,8 @@ class InstallHooksTests(unittest.TestCase):
         git(repo, "rm", "-q", "deleted.md")
         result = git(repo, "publish", check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(git(self.base / "origin.git", "log", "-2", "--format=%s", "master").stdout, "Ours\nDelete\n")
-        self.assertEqual(git(self.base / "origin.git", "show", "master:kept.md").stdout, "ours\n")
+        self.assertEqual(git(self.base / "origin.git", "log", "-2", "--format=%s", "main").stdout, "Ours\nDelete\n")
+        self.assertEqual(git(self.base / "origin.git", "show", "main:kept.md").stdout, "ours\n")
         self.assertFalse((repo / "deleted.md").exists())
 
     def test_shipping_refuses_a_destination_that_is_not_empty(self):
@@ -345,7 +345,7 @@ class InstallHooksTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(Path(config(submodule, "core.hooksPath")),
                          (host / ".git/modules/task-tracking/hooks/fusitask").resolve())
-        git(submodule, "switch", "-q", "master")
+        git(submodule, "switch", "-q", "main")
         (submodule / "tracking/all_tasks/TASK-FOO-0001.md").write_text(TASK, encoding="utf-8")
         git(submodule, "add", "-A")
         self.assertIn("fusitask: applied TASK-FOO-0001", git(submodule, "commit", "-m", "Task").stderr)

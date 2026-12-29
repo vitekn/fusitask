@@ -86,15 +86,15 @@ class ShippedTracker:
         commit. Return the steps.
         """
         steps = [self.run("Ship the product", "python3", str(SHIP), self.repo.name, folder=self.base),
-                 self.run("Create the shared repository", "git", "init", "-q", "--bare", "origin.git", folder=self.base),
-                 self.git("Create the repository", "init", "-b", "master")]
+                 self.run("Create the shared repository", "git", "init", "-q", "--bare", "-b", "main", "origin.git", folder=self.base),
+                 self.git("Create the repository", "init", "-b", "main")]
         self._configure()
         steps += [self.run("Install the hooks", "python3", "git-store/install-hooks.py", "--tracking-root", "tracking",
                            "--publish"),
                   self.git("Stage the tracker", "add", "-A"),
                   self.git("Commit the first version", "commit", "-q", "-m", "Initialize tracker"),
                   self.git("Add origin", "remote", "add", "origin", str(self.origin)),
-                  self.git("Push the first version", "push", "-q", "-u", "origin", "master")]
+                  self.git("Push the first version", "push", "-q", "-u", "origin", "main")]
         return steps
 
     def seed(self) -> list[Step]:
@@ -267,10 +267,10 @@ class E2ETestCase(unittest.TestCase):
             self.expect(step, step.returncode == 0, f"`{step.command}` exits with status 0")
 
     def expect_pushed(self, tracker: ShippedTracker, step: Step) -> None:
-        """Expect `origin`'s master to be the `HEAD` of `tracker` after `step`."""
+        """Expect `origin`'s main to be the `HEAD` of `tracker` after `step`."""
         head = tracker.git("Show the commit", "rev-parse", "HEAD")
-        remote = tracker.git("Show origin's master", "ls-remote", "origin", "refs/heads/master")
-        self.expect(step, remote.stdout.split()[:1] == head.stdout.split(), "the publish pushes to origin's master")
+        remote = tracker.git("Show origin's main", "ls-remote", "origin", "refs/heads/main")
+        self.expect(step, remote.stdout.split()[:1] == head.stdout.split(), "the publish pushes to origin's main")
 
     def expect_published(self, purpose: str) -> Step:
         """Run `git publish` for `purpose`, expect it to succeed and push, and return its step."""
@@ -281,14 +281,14 @@ class E2ETestCase(unittest.TestCase):
 
     def expect_refused(self, purpose: str, path: str, line: int, fix: str) -> Step:
         """Run `git publish` for `purpose`, expect it to fail with a message naming the tracker-relative `path`, its
-        first `line`, and `fix`, and to leave `origin`'s master where it was. Return the step."""
-        before = self.tracker.git("Show origin's master", "ls-remote", "origin", "refs/heads/master").stdout
+        first `line`, and `fix`, and to leave `origin`'s main where it was. Return the step."""
+        before = self.tracker.git("Show origin's main", "ls-remote", "origin", "refs/heads/main").stdout
         publish = self.tracker.publish(purpose)
         self.expect(publish, publish.returncode != 0, "the publish fails")
         self.expect(publish, f"file: {self.tracker.repo / 'tracking' / path}\nline(s): {line} - " in publish.stderr,
                     f"the message names {path} and line {line}")
         self.expect(publish, fix in publish.stderr, f"the message says {fix!r}")
-        after = self.tracker.git("Show origin's master", "ls-remote", "origin", "refs/heads/master").stdout
+        after = self.tracker.git("Show origin's main", "ls-remote", "origin", "refs/heads/main").stdout
         self.expect(publish, after == before, "the publish pushes nothing")
         return publish
 

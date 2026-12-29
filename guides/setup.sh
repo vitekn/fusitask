@@ -14,12 +14,12 @@ EOF
 python3 /product/ship_product.py ~/my-tracker
 git init -q --bare ~/origin.git
 cd ~/my-tracker
-git init -q -b master
+git init -q -b main
 python3 git-store/install-hooks.py --tracking-root tracking --publish
 git add -A
 git commit -q -m "Initialize tracker"
 git remote add origin ~/origin.git
-git push -q -u origin master
+git push -q -u origin main
 if [ "$1" = seed ]; then
     python3 git-store/create-project.py SHOP
     # card <kind> <ID> <title>: write a card from its template.

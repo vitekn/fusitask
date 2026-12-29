@@ -24,7 +24,7 @@ Sleep 800ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /HEAD -> master/
+Wait+Screen /HEAD -> main/
 Sleep 4s
 Type "clear"
 Enter
@@ -75,7 +75,7 @@ Sleep 800ms
 Type "git publish"
 Sleep 400ms
 Enter
-Wait+Screen /placed address.md as TASK-SHOP-0001.md[\s\S]*HEAD -> master/
+Wait+Screen /placed address.md as TASK-SHOP-0001.md[\s\S]*HEAD -> main/
 Sleep 5s
 Type "clear"
 Enter
