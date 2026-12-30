@@ -12,6 +12,17 @@ The [technical specification](technical-specification.md) describes the product,
 
 The live tracker mirrors the release layout with `task-tracking/git-store/` linked to `product/git-store/`. Its quick start, `docs/`, and `templates/` link to files in that component's starter. Our tracker data lives alongside those links.
 
+## Branches
+
+These rules are for the maintainer. Other contributors work in a fork and leave `task-tracking/` unchanged, as [CONTRIBUTING.md](../CONTRIBUTING.md#open-a-pull-request) describes.
+
+- **Code, guides, and skills** go through a pull request, even when you work alone. Create a short-lived branch from `main` for each task. When the [checks](#checks-on-github) pass, squash and merge it, so that each change is one commit on `main`. There is no permanent development branch.
+- **New tracker cards** go straight to `main`. Cards created on two branches would get the same numbers, because `git publish` renumbers them only against the branch of the same name on `origin`.
+- **Existing tracker cards** can change in a pull request, for example to set a task to `DONE` with its code.
+- **Releases** are prepared in a pull request too. Tag the merged commit on `main` once its checks pass, then continue with the [release steps](#release).
+
+The [template repository](https://github.com/vitekn/fusitask-tracker) has only `main`, with one commit and one tag for each release.
+
 ## End-to-end tests
 
 Run `python3 -m unittest discover -s e2e -v` from the repository root. Each scenario ships the product with `product/ship_product.py` into a temporary folder, sets up the repository and a local `origin` as the shipped `README.md` shows, and edits cards and runs `git publish` as a user would. It needs only Git, and ignores your Git configuration. Each test writes a Markdown report of its steps, with each command, exit status, output, and the files its commit changed, to the folder in `FUSITASK_E2E_REPORTS`, or `fusitask-e2e-reports` in the system's temporary folder. A failed test names its report and the step that failed.

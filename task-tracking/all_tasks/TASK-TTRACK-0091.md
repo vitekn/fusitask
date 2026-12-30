@@ -31,6 +31,7 @@ A trial with a local copy of such a repository worked from clone to the first `g
 ## Depends on
 - is blocked by [TASK-TTRACK-0090](TASK-TTRACK-0090.md) Publish the repository and release 0.1.0
 - blocks [TASK-TTRACK-0092](TASK-TTRACK-0092.md) Announce the project
+- blocks [TASK-TTRACK-0105](TASK-TTRACK-0105.md) Upgrade a tracker with fusitask.py --upgrade
 ## Sprints
 ### Active
 ### Completed
