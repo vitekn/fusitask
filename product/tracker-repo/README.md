@@ -58,7 +58,26 @@ To assign tasks to the agent and let it sign its own comments, [give it a profil
 
 ## Upgrade the tools
 
-Ship the new release to an empty folder with its `product/ship_product.py`. Commit or stash your card edits first. Replace `git-store/` with the new copy and run the install command. Compare the new `tracking/docs/` and `tracking/templates/` with yours and copy the files that changed. Then commit the upgrade without card edits: when the file format changed, this commit also migrates every card. The migration does not rewrite your own templates, so update any you customized. The other clones only pull: their hooks run the new `git-store/`, and their next commit updates an older `git publish`. Migrate an open branch the same way before merging it.
+Run `git publish` first, so that the upgrade starts from the current cards. Add the Fusitask template as a remote once, then list the new releases:
+
+```sh
+git remote add template https://github.com/vitekn/fusitask-tracker.git
+python3 git-store/fusitask.py --upgrade
+```
+
+Install a release by its tag, check what changed, and publish it:
+
+```sh
+python3 git-store/fusitask.py --upgrade v0.2.0
+git diff --cached
+git publish
+```
+
+The upgrade replaces `git-store/`, both README files, and the guides and templates that come with Fusitask. If you edited one of these, `git diff --cached` shows your lines as removed: put them back before you publish. Your settings in `tracking/CONFIG/` and the files you added to `tracking/` stay as they are. To undo the upgrade before you publish it, run `git reset --hard`.
+
+When the file format changed, the upgrade also migrates every card, so edit no cards until you have published it. It does not migrate templates you added: update those yourself.
+
+The other clones only pull: their hooks run the new `git-store/`, and their next commit updates an older `git publish`. Migrate an open branch the same way before merging it.
 
 ## License
 

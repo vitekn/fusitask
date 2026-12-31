@@ -6,7 +6,7 @@
 | --- | --- |
 | FIELD_ID | TASK-TTRACK-0105 |
 | FIELD_ASSIGNEE | |
-| FIELD_STATUS | TODO |
+| FIELD_STATUS | DONE |
 
 ## Description
 

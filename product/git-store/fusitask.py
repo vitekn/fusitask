@@ -1,4 +1,4 @@
-"""Apply changed cards, check every card, place drafts, create a project, or publish the current Git checkout.
+"""Apply changed cards, check every card, place drafts, create a project, or publish or upgrade the current checkout.
 
 Run it inside the checkout that owns the tracker: python3 fusitask.py --compare. Without an option, it loads and writes
 every card. The tracker is the configured fusitask.trackingRoot, or --tracking-root relative to the Git root.
@@ -22,6 +22,7 @@ from fusitask.model.entity_ids import create_id_from_path
 from fusitask.model.errors import ParseError
 from fusitask.model.object_storage import ObjectStorage
 from fusitask.publish import publish, recommit
+from fusitask.upgrade import upgrade
 from fusitask.validate import validate_cards
 
 
@@ -35,8 +36,9 @@ def main() -> int:
 
     `--create-project`, `--place-files`, and `--compare` print what they wrote and return 1 on an error. `--check`
     logs only warnings, prints each problem `validate_cards()` finds in every card and the totals, and returns 1 on a
-    problem. `--publish` and `--recommit` return the status of `publish()` and `recommit()`. The other modes log at
-    DEBUG. The modes other than these two and `--compare` refuse a tracker at another code version.
+    problem. `--publish`, `--recommit`, and `--upgrade` return the status of `publish()`, `recommit()`, and `upgrade()`.
+    The other modes log at DEBUG. The modes other than these three and `--compare` refuse a tracker at another code
+    version.
     Without a mode, load and write every task, epic, sprint, user, and project card and every project sprint list,
     printing each ID. Report each card that fails, continue, and return 1.
     """
@@ -60,6 +62,9 @@ def main() -> int:
     mode.add_argument("--recommit", metavar="UPSTREAM",
                       help="Commit HEAD again through the hooks unless UPSTREAM contains it. --publish runs this for "
                       "each commit it rebases.")
+    mode.add_argument("--upgrade", metavar="TAG", nargs="?", const="",
+                      help="Install the release TAG of the remote named template, without committing it. Without TAG, "
+                      "list the new releases.")
     mode.add_argument("--create-project", metavar="SHORT_NAME", help="Create a project with an empty backlog sprint.")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING if args.check else logging.DEBUG,
@@ -69,10 +74,12 @@ def main() -> int:
     except GitError as error:
         print(f"Run fusitask.py inside the Git checkout that owns the tracker: {error.stderr}", file=sys.stderr)
         return 1
-    if args.publish or args.recommit is not None:
+    if args.publish or args.recommit is not None or args.upgrade is not None:
         try:
             # Git sets GIT_DIR for an alias in a linked worktree.
             with without_hook_environment():
+                if args.upgrade is not None:
+                    return upgrade(git_root, args.upgrade)
                 return (publish(git_root, Path(__file__).resolve()) if args.publish
                         else recommit(git_root, args.recommit))
         except ValueError as error:

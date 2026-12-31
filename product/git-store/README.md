@@ -38,6 +38,27 @@ Run `python3 git-store/create-project.py FOO` inside the checkout that owns the 
 
 Run `python3 git-store/fusitask.py --compare` inside the checkout that owns the tracker to apply changed cards to the working tree without committing, as the `pre-commit` hook would. Review the diff afterward. Run `python3 git-store/fusitask.py --place-files` to place drafts the same way without committing. Run `python3 git-store/fusitask.py --check` to check every card, such as after pulling commits made without the hooks; it prints each problem and the totals and exits with status 1 on a problem. Like `create-project.py`, it finds the tracker through `fusitask.trackingRoot`, or takes `--tracking-root` relative to the Git root. Both refuse a path outside the worktree or inside a submodule, as the installer does.
 
+### Upgrade the tools
+
+Run `python3 git-store/fusitask.py --upgrade` in a tracker repository to list the releases newer than its own. They are the version tags of the Git remote `template`. The command runs `git fetch --tags template`, then reads the tags and the first lines of their commit messages with `git for-each-ref`.
+
+Add a tag, such as `--upgrade v0.2.0`, to install that release. After the same fetch, it runs:
+
+```sh
+# Replace the tools, and delete the files that the release dropped.
+git checkout --no-overlay v0.2.0 -- git-store
+# Replace the shipped guides and templates. Files you added stay.
+git checkout v0.2.0 -- README.md tracking/README.md tracking/docs tracking/templates
+# Migrate the cards with the new tools, when the file format changed.
+python3 git-store/fusitask.py --compare
+# Stage the result.
+git add -A
+```
+
+It commits and pushes nothing. Check the result with `git diff --cached`, then run `git publish`, or undo it with `git reset --hard`.
+
+Before it changes a file, it checks `git status` and refuses uncommitted changes, so the undo discards only the upgrade and what you edited after it. It also refuses a clone without `git publish`, such as an embedded tracker, where it would replace the `README.md` of the host repository.
+
 ## Optional tracker skill
 
 Copy the [`task-tracker` folder](skills/task-tracker/) into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code at the Git root that owns the tracker. Try “Create a task in FOO and add it to the active checkout sprint” or “Mark TASK-FOO-0002 done and show the diff.”

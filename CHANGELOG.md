@@ -7,6 +7,7 @@ Each version lists the changes that users of the tracker would notice, and says 
 ### Added
 
 - A [template repository](https://github.com/vitekn/fusitask-tracker) on GitHub. Choose "Use this template" to create your own tracker, then clone it and install the hooks.
+- `fusitask.py --upgrade` lists the new releases, and `fusitask.py --upgrade <tag>` installs one. It stops before the commit, so you can check the result and then run `git publish`. A tracker at 0.1.0 does not have the command: upgrade it once by hand, as its README describes.
 
 ### Changed
 

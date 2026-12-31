@@ -39,7 +39,8 @@ Paths in the Git store rows are relative to `product/git-store/fusitask/src/`.
 | Git store, `fusitask/hooks.py` | Run the `pre-commit` and `prepare-commit-msg` client hooks. `pre-commit` also replaces the `git publish` command that an earlier installer saved in the clone's Git config, which a pull cannot update. |
 | Git store, `fusitask/publish.py` | Update the branch from `origin`, commit, and push for `git publish`, showing the output of the Git commands it runs. |
 | Git store, `fusitask/renumber.py` | Give unpublished cards the next free numbers after the published ones, rewriting the unpublished commits. |
-| Git store, `product/git-store/fusitask.py` | Command line for the tracker of the current checkout, from `fusitask.trackingRoot` or `--tracking-root`. `--compare` applies changed cards without committing, `--place-files` places drafts, `--create-project` creates a project, and `--publish` runs `git publish`. |
+| Git store, `fusitask/upgrade.py` | List the releases in the tags of the remote `template`, and install one in a tracker repository without committing it. |
+| Git store, `product/git-store/fusitask.py` | Command line for the tracker of the current checkout, from `fusitask.trackingRoot` or `--tracking-root`. `--compare` applies changed cards without committing, `--place-files` places drafts, `--create-project` creates a project, `--publish` runs `git publish`, and `--upgrade` lists or installs releases. |
 | Git store, `check_task_tracking.py` | Development validator for this checkout's tracker. |
 | Git store, `fusitask/git.py` | Run every Git command of the Python tools, except those whose output `publish.py` shows: list paths, find changed lines, and check out a commit to read its cards. Planned: read native Git objects, inspect ancestry, manage temporary indexes and recovery refs, build commit rewrite plans. |
 | Git store, planned `fusitask/receive.py` | Run the trusted server receive hook with the same Python rules as the client hooks. |
@@ -113,7 +114,7 @@ Each template is a card in its written form: a title placeholder, `## Fields` wi
 
 ### First setup
 
-The **Git root** owns commits and hooks. The **tracking root** contains `CONFIG/`, `all_tasks/`, `all_epics/`, `all_sprints/`, `all_users/`, `projects/`, and `archive/`, as well as any tracker templates and guides. The repository that owns the tracker also commits a copy of `product/git-store/` without `starter/`, at `git-store/`. Its hooks, installer, and scripts run from that copy, so a clone needs nothing else from the release. To upgrade, replace `git-store/` with the new release's copy in a commit and run the installer again. Choose a layout when setting up a tracker; an organization usually keeps one dedicated tracker repository.
+The **Git root** owns commits and hooks. The **tracking root** contains `CONFIG/`, `all_tasks/`, `all_epics/`, `all_sprints/`, `all_users/`, `projects/`, and `archive/`, as well as any tracker templates and guides. The repository that owns the tracker also commits a copy of `product/git-store/` without `starter/`, at `git-store/`. Its hooks, installer, and scripts run from that copy, so a clone needs nothing else from the release. To upgrade a dedicated repository, run `fusitask.py --upgrade <tag>`, which installs a release of the [template repository](https://github.com/vitekn/fusitask-tracker), and commit the result. For an embedded tracker, replace `git-store/` with the new release's copy in a commit and run the installer again. Choose a layout when setting up a tracker; an organization usually keeps one dedicated tracker repository.
 
 | Layout | First setup | Day-to-day Git workflow |
 | --- | --- | --- |
