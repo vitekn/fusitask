@@ -16,7 +16,7 @@ This recording creates a project and its first task. `git publish` commits every
 
 ## Status
 
-Fusitask is at version 0.1.0, an early version. The file format can still change, and a release that changes it migrates your cards on the first commit after you upgrade.
+Fusitask is at version 0.2.0, an early version. The file format can still change, and a release that changes it migrates your cards on the first commit after you upgrade.
 
 | Works today | [Planned](docs/roadmap.md) |
 | --- | --- |
@@ -116,7 +116,7 @@ It also added the other side to the task, under `### Backlog`:
 Get Fusitask and create a tracker repository next to it:
 
 ```sh
-git clone --branch v0.1.0 https://github.com/vitekn/fusitask.git
+git clone --branch v0.2.0 https://github.com/vitekn/fusitask.git
 python3 fusitask/product/ship_product.py my-tracker
 cd my-tracker
 git init -b main

@@ -4,6 +4,8 @@ Each version lists the changes that users of the tracker would notice, and says 
 
 ## Unreleased
 
+## 0.2.0 (2026-12-31)
+
 ### Added
 
 - A [template repository](https://github.com/vitekn/fusitask-tracker) on GitHub. Choose "Use this template" to create your own tracker, then clone it and install the hooks.
