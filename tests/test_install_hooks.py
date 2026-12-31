@@ -6,6 +6,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from fusitask import __version__
+
 
 PRODUCT = Path(__file__).resolve().parents[1] / "product"
 SHIP_PRODUCT = PRODUCT / "ship_product.py"
@@ -71,7 +73,7 @@ class InstallHooksTests(unittest.TestCase):
     def test_a_shipped_tracker_runs_the_hooks_from_its_own_git_store_copy_in_every_clone(self):
         # A space in the path checks the quoting in the hook scripts.
         repo, result = self.shipped("my tracker")
-        self.assertIn("Installed Fusitask hooks 0.1.0 for the tracking root", result.stdout)
+        self.assertIn(f"Installed Fusitask hooks {__version__} for the tracking root", result.stdout)
         self.assertEqual(config(repo, "fusitask.trackingRoot"), "tracking")
         # The commit holds the shipped files without build output or a second starter.
         files = git(repo, "ls-files").stdout.splitlines()
