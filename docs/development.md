@@ -83,7 +83,7 @@ For each release:
 1. Set `__version__` in `product/git-store/fusitask/src/fusitask/__init__.py`. Set the same version in the README, under "Status" and in the `git clone` command of the quick start.
 2. In [CHANGELOG.md](../CHANGELOG.md), rename `Unreleased` to the version and date. Say whether the release migrates the file format.
 3. Run the tests, commit, then create and push the tag.
-4. Update the [template repository](https://github.com/vitekn/fusitask-tracker), which the README's quick start uses. With the tag checked out and a clone of the template beside this repository, ship the version to a new folder, commit it as the template's whole content, and tag it. For version 0.2.0:
+4. Update the [template repository](https://github.com/vitekn/fusitask-tracker), which the README's quick start uses. With the tag checked out and a clone of the template beside this repository, ship the version to a new folder, commit it as the template's whole content, and tag it. `fusitask.py --upgrade` lists the first line of the commit message beside the tag, so say there what changed and whether the upgrade migrates the cards. For version 0.2.0:
 
    ```sh
    python3 product/ship_product.py ../fusitask-tracker-0.2.0
@@ -91,7 +91,7 @@ For each release:
    git rm -rq .
    cp -R ../fusitask-tracker-0.2.0/. .
    git add -A
-   git commit -m "Fusitask 0.2.0"
+   git commit -m "<What changed>. <Migrates the cards, or no migration>"
    git tag v0.2.0
    git push origin main v0.2.0
    ```
